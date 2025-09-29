@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unequal Grid with Bootstrap</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        .grid-custom {
+            display: grid;
+            grid-template-columns: 200px 1fr 150px;
+            /* unequal columns */
+            gap: 1rem;
+        }
+
+        .box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: .5rem;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, .1);
+        }
+
+        @media (max-width: 768px) {
+            .grid-custom {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-5">
+        <h1 class="text-center mb-4">Unequal Grid Layout with Bootstrap</h1>
+
+        <div class="grid-custom">
+            <div class="box">
+                <h4>Sidebar</h4>
+                <p>200px wide fixed column</p>
+            </div>
+            <div class="box">
+                <h4>Main Content</h4>
+                <p>This area grows with <code>1fr</code> proportion.</p>
+            </div>
+            <div class="box">
+                <h4>Right</h4>
+                <p>150px fixed width column</p>
+            </div>
+        </div>
+
+        <!-- Example Bootstrap component -->
+        <div class="text-center mt-5">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal">
+                Open Modal (Bootstrap JS)
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Bootstrap Modal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    This modal proves Bootstrap’s JS bundle is working 🎉
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+        </script>
+
+    <!-- Custom Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log("Custom script loaded ✅");
+        });
+    </script>
+
+</body>
+
+</html>
